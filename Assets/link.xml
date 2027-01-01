@@ -1,0 +1,4 @@
+<!-- UI buttons call game methods by name, so keep code stripping away from the game's scripts. -->
+<linker>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+</linker>

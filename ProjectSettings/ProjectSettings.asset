@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  productGUID: 5f0c7d1e9a3b4c62a8d4e1f7b6903c25
+  defaultScreenOrientation: 4
+  targetDevice: 2
+  companyName: FurGoldGames
+  productName: Forest Adventure
+  m_ActiveColorSpace: 0
+  allowedAutorotateToPortrait: 0
+  allowedAutorotateToPortraitUpsideDown: 0
+  allowedAutorotateToLandscapeRight: 1
+  allowedAutorotateToLandscapeLeft: 1
+  useOSAutorotation: 1
+  submitAnalytics: 0
+  bundleVersion: 1.5
+  AndroidBundleVersionCode: 1
+  AndroidMinSdkVersion: 24
+  AndroidTargetSdkVersion: 0
+  AndroidTargetArchitectures: 2
+  ForceInternetPermission: 0
+  ForceSDCardPermission: 0
+  applicationIdentifier:
+    Android: com.personal.forestadventure
+  scriptingBackend:
+    Android: 1
+  activeInputHandler: 0
