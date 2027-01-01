@@ -1,0 +1,44 @@
+using UnityEngine;
+
+public class Pause : MonoBehaviour
+{
+	public static bool pause;
+
+	public GameObject Play_after_pause;
+
+	public GameObject camera;
+
+	public bool isMenu;
+
+	public GameObject[] Music;
+
+	private void Start()
+	{
+	}
+
+	private void Update()
+	{
+	}
+
+	public void Set_Pause()
+	{
+		if (!pause)
+		{
+			Time.timeScale = 0f;
+			pause = true;
+			GameObject gameObject = (GameObject)Object.Instantiate(Play_after_pause, new Vector2(camera.transform.position.x, 0f), Quaternion.identity);
+			gameObject.transform.SetParent(base.gameObject.transform);
+			gameObject.GetComponent<RectTransform>().localScale = new Vector3(1.5f, 1.5f, 1.5f);
+		}
+	}
+
+	public void Break_Pause()
+	{
+		if (pause)
+		{
+			Time.timeScale = 1f;
+			pause = false;
+			Object.Destroy(base.gameObject);
+		}
+	}
+}
