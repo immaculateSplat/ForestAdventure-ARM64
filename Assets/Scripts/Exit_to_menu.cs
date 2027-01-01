@@ -30,7 +30,7 @@ public class Exit_to_menu : MonoBehaviour
 		{
 			GameObject.Find("SceneFadeInOut").GetComponent<SceneFadeInOut>().EndScene(Load_Level);
 		}
-		if (Input.GetKeyDown(KeyCode.Escape) && isMenu && !SceneFadeInOut.Fading && !Please_Rate.Rate_Status && !Magaz_MAIN.status_Magaz_activate && !Magaz_MAIN.status_Magaz_animation)
+		if (Input.GetKeyDown(KeyCode.Escape) && isMenu && !GameUi.IsPanelOpen && !SceneFadeInOut.Fading && !Please_Rate.Rate_Status && !Magaz_MAIN.status_Magaz_activate && !Magaz_MAIN.status_Magaz_animation)
 		{
 			if (Rate == 1)
 			{

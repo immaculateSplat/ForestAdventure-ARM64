@@ -30,6 +30,7 @@ public class Cur_Score : MonoBehaviour
 		check_cur_score = 0;
 		check_New_Best_Score = false;
 		text_ = GetComponent<Text>();
+		Achievements.RunStarted();
 	}
 
 	private void Update()
@@ -41,10 +42,12 @@ public class Cur_Score : MonoBehaviour
 		if (!check_New_Best_Score && Move_Player.player_stop)
 		{
 			check_New_Best_Score = true;
+			Achievements.RunFinished();
 			Object.Instantiate(Sound_player_fin, base.transform.position, base.transform.rotation);
 			GameObject gameObject = (GameObject)Object.Instantiate(New_Best_Score, new Vector2(base.transform.position.x, 0f), base.transform.rotation);
 			gameObject.transform.SetParent(base.gameObject.transform);
 			gameObject.GetComponent<RectTransform>().localScale = new Vector3(1.5f, 1.5f, 1.5f);
+			ScreenFit.Cover(gameObject.transform);
 			PlayerPrefs.SetInt("cristall", Load_Prefs.cristall + cur_cristall);
 			PlayerPrefs.Save();
 			New_Best_Score_adMob = true;
@@ -53,6 +56,7 @@ public class Cur_Score : MonoBehaviour
 		{
 			cur_score = Mathf.CeilToInt(player.transform.position.x);
 			check_cur_score = cur_score;
+			Achievements.DistanceReached(cur_score);
 		}
 		text_.color = new Color(1f, 1f, 1f);
 		text_.text = $"{cur_score}";

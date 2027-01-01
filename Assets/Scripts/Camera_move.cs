@@ -13,6 +13,7 @@ public class Camera_move : MonoBehaviour
 	private void Start()
 	{
 		rigidbody = GetComponent<Rigidbody2D>();
+		rigidbody.interpolation = RigidbodyInterpolation2D.Interpolate;
 		speed = 0f;
 		Move_Player.player_stop = false;
 	}
@@ -33,11 +34,14 @@ public class Camera_move : MonoBehaviour
 	{
 		if ((bool)Player)
 		{
-			if (base.transform.position.x < Player.transform.position.x + 3f && !Move_Player.player_stop)
+			// Catching up is part of the velocity instead of a jump in position. The movement per physics
+			// step is the same, but the camera can now be interpolated between steps.
+			float catchUp = 0f;
+			if (!Move_Player.player_stop)
 			{
-				base.transform.position = new Vector3(Mathf.Lerp(base.transform.position.x, Player.transform.position.x + 3f, 1f * Time.deltaTime), base.transform.position.y, base.transform.position.z);
+				catchUp = Mathf.Max(0f, Player.transform.position.x + 3f - rigidbody.position.x);
 			}
-			rigidbody.velocity = new Vector2(Max_Speed, rigidbody.velocity.y);
+			rigidbody.velocity = new Vector2(Max_Speed + catchUp, rigidbody.velocity.y);
 		}
 	}
 }

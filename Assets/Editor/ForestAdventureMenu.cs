@@ -44,6 +44,8 @@ public static class ForestAdventureMenu
 	{
 		PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
 		PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+		// Unity's default of 2.1 makes Android add black bars on longer screens. The game fits itself (ScreenFit.cs).
+		PlayerSettings.Android.maxAspectRatio = 3f;
 		PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.personal.forestadventure");
 		EditorUserBuildSettings.buildAppBundle = false;
 		EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
@@ -83,12 +85,20 @@ public static class ForestAdventureMenu
 				problems++;
 			}
 			SpriteRenderer sprite = t.GetComponent<SpriteRenderer>();
-			if (sprite != null && (sprite.sprite == null || sprite.sharedMaterial == null))
+			if (sprite != null && (IsBroken(sprite, "m_Sprite") || sprite.sharedMaterial == null))
 			{
 				Debug.LogError("Missing sprite or material: " + path + " > " + t.name);
 				problems++;
 			}
 		}
 		return problems;
+	}
+
+	// The original game has 22 unused objects that never had a sprite. Those are fine;
+	// only a reference that points at something Unity cannot find is a problem.
+	private static bool IsBroken(Object target, string property)
+	{
+		SerializedProperty reference = new SerializedObject(target).FindProperty(property);
+		return reference.objectReferenceValue == null && reference.objectReferenceInstanceIDValue != 0;
 	}
 }
