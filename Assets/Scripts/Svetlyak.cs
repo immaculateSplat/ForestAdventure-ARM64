@@ -93,7 +93,7 @@ public class Svetlyak : MonoBehaviour
 			check_time = time_direction;
 			rnd = Random.Range(0f - force, force);
 		}
-		if (base.transform.position.x < cam.transform.position.x - 13f)
+		if (base.transform.position.x < cam.transform.position.x - 16f)
 		{
 			Object.Destroy(base.gameObject);
 		}

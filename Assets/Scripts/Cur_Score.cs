@@ -9,8 +9,6 @@ public class Cur_Score : MonoBehaviour
 
 	public GameObject New_Best_Score;
 
-	public static bool New_Best_Score_adMob;
-
 	public GameObject Sound_player_fin;
 
 	private Text text_;
@@ -50,7 +48,6 @@ public class Cur_Score : MonoBehaviour
 			ScreenFit.Cover(gameObject.transform);
 			PlayerPrefs.SetInt("cristall", Load_Prefs.cristall + cur_cristall);
 			PlayerPrefs.Save();
-			New_Best_Score_adMob = true;
 		}
 		if (player.transform.position.x > 0f && cur_score >= check_cur_score)
 		{

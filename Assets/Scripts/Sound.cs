@@ -1,66 +1,39 @@
 using UnityEngine;
 
+// Same behaviour as the original. Instead of laying a "no sound" picture over the button,
+// it switches the button's icon.
 public class Sound : MonoBehaviour
 {
 	public static bool sound = true;
-
-	public GameObject Stop_sound;
 
 	public GameObject Sound_but2;
 
 	public bool isMenu;
 
-	private GameObject temp;
+	private ButtonLook look;
 
 	private void Start()
 	{
-		if (PlayerPrefs.HasKey("SoundVolume"))
-		{
-			int num = PlayerPrefs.GetInt("SoundVolume");
-			if (num == 0)
-			{
-				GameObject gameObject = (GameObject)Object.Instantiate(Stop_sound, base.transform.position, base.transform.rotation);
-				gameObject.transform.SetParent(base.gameObject.transform);
-				gameObject.transform.localScale = new Vector3(base.transform.localScale.x, base.transform.localScale.y, base.transform.localScale.z);
-				sound = false;
-			}
-			if (num == 1)
-			{
-				sound = true;
-			}
-		}
-		else
-		{
-			PlayerPrefs.SetInt("SoundVolume", 1);
-			PlayerPrefs.Save();
-			sound = true;
-		}
+		sound = PlayerPrefs.GetInt("SoundVolume", 1) == 1;
+		look = GetComponent<ButtonLook>();
 	}
 
 	private void Update()
 	{
+		if (look != null)
+		{
+			look.SetIcon(sound ? "ui_sound_on" : "ui_sound_off");
+		}
 	}
 
 	public void Sound_ON_OFF()
 	{
-		if (sound)
+		sound = !sound;
+		if (sound && (bool)Sound_but2)
 		{
-			GameObject gameObject = (GameObject)Object.Instantiate(Stop_sound, base.transform.position, base.transform.rotation);
-			gameObject.transform.SetParent(base.gameObject.transform);
-			gameObject.transform.localScale = new Vector3(base.transform.localScale.x, base.transform.localScale.y, base.transform.localScale.z);
-			sound = false;
-			PlayerPrefs.SetInt("SoundVolume", 0);
-			PlayerPrefs.Save();
+			Object.Instantiate(Sound_but2, base.transform.position, base.transform.rotation);
 		}
-		else
-		{
-			if ((bool)Sound_but2)
-			{
-				Object.Instantiate(Sound_but2, base.transform.position, base.transform.rotation);
-			}
-			sound = true;
-			PlayerPrefs.SetInt("SoundVolume", 1);
-			PlayerPrefs.Save();
-		}
+		PlayerPrefs.SetInt("SoundVolume", sound ? 1 : 0);
+		PlayerPrefs.Save();
 	}
 }

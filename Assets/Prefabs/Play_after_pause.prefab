@@ -131,7 +131,6 @@ MonoBehaviour:
   Play_after_pause: {fileID: 0}
   camera: {fileID: 0}
   isMenu: 0
-  Music: []
 --- !u!114 &11443158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,7 +194,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.38656184, b: 0.46323532, a: 0.7058824}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_Sprite: {fileID: 21300000, guid: 2e2ef43e2898fd94b98d0319b2dfcd59, type: 3}
   m_Type: 0
   m_PreserveAspect: 0

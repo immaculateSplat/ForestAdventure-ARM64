@@ -1,47 +1,40 @@
 using UnityEngine;
 
+// The phone's back button: returns from a run to the menu, and closes the game in the menu.
 public class Exit_to_menu : MonoBehaviour
 {
-	public GameObject Please_Rate_;
-
-	public GameObject camera;
-
 	public int Load_Level;
 
 	public bool isMenu;
 
-	private int Rate;
+	// As it was before the key press, because the shop and the panels close on the same press.
+	private bool nothingOpen;
 
-	private void Awake()
-	{
-		if (PlayerPrefs.HasKey("Rate"))
-		{
-			Rate = PlayerPrefs.GetInt("Rate");
-			return;
-		}
-		PlayerPrefs.SetInt("Rate", 0);
-		PlayerPrefs.Save();
-		Rate = 0;
-	}
+	// Pressing back twice during a run must not close the game as soon as the menu appears.
+	private const float MenuDelay = 0.6f;
 
 	private void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape) && !isMenu && !SceneFadeInOut.Fading)
+		if (!Input.GetKeyDown(KeyCode.Escape) || !nothingOpen)
 		{
-			GameObject.Find("SceneFadeInOut").GetComponent<SceneFadeInOut>().EndScene(Load_Level);
+			return;
 		}
-		if (Input.GetKeyDown(KeyCode.Escape) && isMenu && !GameUi.IsPanelOpen && !SceneFadeInOut.Fading && !Please_Rate.Rate_Status && !Magaz_MAIN.status_Magaz_activate && !Magaz_MAIN.status_Magaz_animation)
+		if (isMenu)
 		{
-			if (Rate == 1)
+			if (Time.timeSinceLevelLoad > MenuDelay)
 			{
 				Application.Quit();
 			}
-			else if (Rate == 0)
-			{
-				GameObject gameObject = (GameObject)Object.Instantiate(Please_Rate_, new Vector2(0f, 0f), Quaternion.identity);
-				gameObject.transform.SetParent(base.gameObject.transform);
-				gameObject.GetComponent<RectTransform>().localScale = new Vector3(1f, 1f, 1f);
-			}
+			return;
 		}
+		// Time stands still during a pause, and the fade would never finish.
+		Time.timeScale = 1f;
+		Pause.pause = false;
+		GameObject.Find("SceneFadeInOut").GetComponent<SceneFadeInOut>().EndScene(Load_Level);
+	}
+
+	private void LateUpdate()
+	{
+		nothingOpen = !SceneFadeInOut.Fading && !GameUi.IsPanelOpen && !Magaz_MAIN.status_Magaz_activate && !Magaz_MAIN.status_Magaz_animation;
 	}
 }

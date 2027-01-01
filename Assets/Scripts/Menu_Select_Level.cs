@@ -26,7 +26,7 @@ public class Menu_Select_Level : MonoBehaviour
 
 	public void Play_Game()
 	{
-		if (!SceneFadeInOut.Fading && !Please_Rate.Rate_Status)
+		if (!SceneFadeInOut.Fading)
 		{
 			GameObject.Find("SceneFadeInOut").GetComponent<SceneFadeInOut>().EndScene(2);
 		}

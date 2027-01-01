@@ -23,7 +23,7 @@ public class Generate_Level : MonoBehaviour
 
 	private void Update()
 	{
-		if (Main_Camera.transform.position.x + 23f > check_x)
+		if (Main_Camera.transform.position.x + 26f > check_x)
 		{
 			while (check_Num == rnd)
 			{

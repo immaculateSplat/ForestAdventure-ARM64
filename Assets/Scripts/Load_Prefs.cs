@@ -6,8 +6,6 @@ public class Load_Prefs : MonoBehaviour
 
 	public static int best_score;
 
-	public static int games_played;
-
 	public static int cristall;
 
 	public static int player;
@@ -17,10 +15,6 @@ public class Load_Prefs : MonoBehaviour
 	public static int tutor_shop;
 
 	public static int tutor_jump;
-
-	public static int ads;
-
-	private bool sound_;
 
 	private void Awake()
 	{
@@ -75,17 +69,6 @@ public class Load_Prefs : MonoBehaviour
 			PlayerPrefs.Save();
 			best_score = 0;
 		}
-		if (PlayerPrefs.HasKey("games_played"))
-		{
-			int num5 = PlayerPrefs.GetInt("games_played");
-			games_played = num5;
-		}
-		else
-		{
-			PlayerPrefs.SetInt("games_played", 0);
-			PlayerPrefs.Save();
-			games_played = 0;
-		}
 		if (PlayerPrefs.HasKey("cristall"))
 		{
 			int num6 = PlayerPrefs.GetInt("cristall");
@@ -127,16 +110,5 @@ public class Load_Prefs : MonoBehaviour
 		magaz_cell[0] = 1;
 		PlayerPrefs.SetInt("magaz_cell0", magaz_cell[0]);
 		PlayerPrefs.Save();
-		if (PlayerPrefs.HasKey("ads"))
-		{
-			int num9 = PlayerPrefs.GetInt("ads");
-			ads = num9;
-		}
-		else
-		{
-			PlayerPrefs.SetInt("ads", 0);
-			PlayerPrefs.Save();
-			ads = 0;
-		}
 	}
 }

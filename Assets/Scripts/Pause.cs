@@ -10,8 +10,6 @@ public class Pause : MonoBehaviour
 
 	public bool isMenu;
 
-	public GameObject[] Music;
-
 	private void Start()
 	{
 	}
@@ -31,6 +29,7 @@ public class Pause : MonoBehaviour
 			gameObject.GetComponent<RectTransform>().localScale = new Vector3(1.5f, 1.5f, 1.5f);
 			ScreenFit.Cover(gameObject.transform);
 			ScreenFit.Cover(gameObject.transform.Find("back"));
+			ButtonLook.Draw(gameObject.transform.Find("play"), "ui_play", 130f);
 		}
 	}
 
