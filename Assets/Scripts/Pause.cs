@@ -29,6 +29,8 @@ public class Pause : MonoBehaviour
 			GameObject gameObject = (GameObject)Object.Instantiate(Play_after_pause, new Vector2(camera.transform.position.x, 0f), Quaternion.identity);
 			gameObject.transform.SetParent(base.gameObject.transform);
 			gameObject.GetComponent<RectTransform>().localScale = new Vector3(1.5f, 1.5f, 1.5f);
+			ScreenFit.Cover(gameObject.transform);
+			ScreenFit.Cover(gameObject.transform.Find("back"));
 		}
 	}
 

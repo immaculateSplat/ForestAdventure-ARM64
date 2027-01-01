@@ -11,7 +11,7 @@ public class Auto_Destroy_Zones : MonoBehaviour
 
 	private void Update()
 	{
-		if (MainCamera.transform.position.x - 20f > base.transform.position.x)
+		if (MainCamera.transform.position.x - 23f > base.transform.position.x)
 		{
 			Object.Destroy(base.gameObject);
 		}

@@ -53,10 +53,12 @@ public class Svetlyak : MonoBehaviour
 		if (dist < 2f && player != null)
 		{
 			move = true;
+			rigidbody.interpolation = RigidbodyInterpolation2D.None;
 		}
 		if (dist < 0.9f && player != null)
 		{
 			Cur_Score.cur_cristall += cost;
+			Achievements.FireflyCaught(cost);
 			GameObject gameObject = Object.Instantiate(cristall_point_text, player.transform.position + new Vector3(0f, 1f, 0f), Quaternion.identity) as GameObject;
 			gameObject.GetComponent<cristall_point_text>().GetComponent<TextMesh>().text = "+" + cost;
 			if (cost == 1)
@@ -91,11 +93,7 @@ public class Svetlyak : MonoBehaviour
 			check_time = time_direction;
 			rnd = Random.Range(0f - force, force);
 		}
-		else
-		{
-			change_direction = false;
-		}
-		if (base.transform.position.x < cam.transform.position.x - 10f)
+		if (base.transform.position.x < cam.transform.position.x - 13f)
 		{
 			Object.Destroy(base.gameObject);
 		}
@@ -105,8 +103,10 @@ public class Svetlyak : MonoBehaviour
 	{
 		if (change_direction && !move)
 		{
-			rigidbody.AddForce(new Vector2(rnd, rnd));
+			// One push per change of direction, as strong as the 5/3 steps it lasted at 30 fps.
+			rigidbody.AddForce(new Vector2(rnd, rnd) * (5f / 3f));
 		}
+		change_direction = false;
 		if (move && player != null)
 		{
 			float num = 5f + player.transform.position.x / 100f;

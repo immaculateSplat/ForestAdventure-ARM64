@@ -35,7 +35,7 @@ public class Svetlyak_pos : MonoBehaviour
 		{
 			num = 4;
 		}
-		Object.Instantiate(Svetlyak[num], base.transform.position, base.transform.rotation);
+		Object.Instantiate(Svetlyak[num], base.transform.position, base.transform.rotation).GetComponent<Rigidbody2D>().interpolation = RigidbodyInterpolation2D.Interpolate;
 		Object.Destroy(base.gameObject);
 	}
 }

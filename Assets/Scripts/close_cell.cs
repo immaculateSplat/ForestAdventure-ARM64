@@ -34,6 +34,7 @@ public class close_cell : MonoBehaviour
 			Load_Prefs.magaz_cell[num_cell] = 1;
 			PlayerPrefs.SetInt("magaz_cell" + num_cell, Load_Prefs.magaz_cell[num_cell]);
 			PlayerPrefs.Save();
+			Achievements.CharacterUnlocked();
 			Load_Prefs.player = num_cell;
 			PlayerPrefs.SetInt("player", Load_Prefs.player);
 			PlayerPrefs.Save();
