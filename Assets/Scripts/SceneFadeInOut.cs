@@ -65,7 +65,8 @@ public class SceneFadeInOut : MonoBehaviour
 
 	private void FadeToClear()
 	{
-		color = Color.Lerp(color, Color.clear, fadeSpeed * Mathf.Min(Time.deltaTime, LongestStep));
+		// Also while the game is paused, or the pause screen could stay black.
+		color = Color.Lerp(color, Color.clear, fadeSpeed * Mathf.Min(Time.unscaledDeltaTime, LongestStep));
 	}
 
 	private void FadeToBlack()

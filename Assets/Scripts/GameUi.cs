@@ -4,8 +4,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Everything added on top of the original screens: the new look of the buttons, the settings and
-/// achievements panels and the "achievement unlocked" message. It builds itself in code, so no scene was changed.
+/// Everything added on top of the original screens: the new look of the buttons, the buttons of the result screen,
+/// the settings and achievements panels and the "achievement unlocked" message. It builds itself in code.
 /// </summary>
 public class GameUi : MonoBehaviour
 {
@@ -25,6 +25,12 @@ public class GameUi : MonoBehaviour
 	private const float ShopBackButtonSize = 150f;
 
 	private const float LevelButtonOpacity = 0.8f;
+
+	private const float ResultButtonSize = 104f;
+
+	private const float ResultButtonDistance = 145f;
+
+	private const float ResultButtonHeight = -255f;
 
 	private static readonly Color Accent = new Color(1f, 0.8f, 0f);
 
@@ -51,6 +57,10 @@ public class GameUi : MonoBehaviour
 	private Image[] capButtons;
 
 	private Text[] capLabels;
+
+	private Image vibrationButton;
+
+	private Text vibrationLabel;
 
 	private Text fpsText;
 
@@ -275,7 +285,7 @@ public class GameUi : MonoBehaviour
 	}
 
 	/// <summary>Quieter than in the menu, so that they do not distract during a run.</summary>
-	private static void DressLevel()
+	private void DressLevel()
 	{
 		GameObject touchZone = GameObject.Find("Touch Zone");
 		if (touchZone != null)
@@ -283,13 +293,35 @@ public class GameUi : MonoBehaviour
 			Transform canvas = touchZone.transform.parent;
 			ButtonLook.Add(canvas.Find("Sound"), "ui_sound_on", LevelButtonSize, LevelButtonOpacity);
 			ButtonLook.Add(canvas.Find("Pause"), "ui_pause", LevelButtonSize, LevelButtonOpacity);
+			BestMarker.Create(font);
 		}
+	}
+
+	/// <summary>
+	/// The result screen: a tap anywhere starts the next run, which the right picture shows. The left button leads to the menu.
+	/// </summary>
+	public static void DressResult(Transform result, UnityAction home)
+	{
+		Transform canvas = result.GetComponentInParent<Canvas>().transform;
+		// The result is attached to the distance at the top of the screen and has its size.
+		float scale = result.lossyScale.x / canvas.lossyScale.x;
+		Image homeButton = ResultButton(result, "Home", -0.5f, scale);
+		ButtonLook.Add(homeButton.transform, "ui_home", ResultButtonSize / scale);
+		Click(homeButton, home);
+		ButtonLook.Draw(ResultButton(result, "Again", 0.5f, scale).transform, "ui_again", ResultButtonSize / scale);
+	}
+
+	private static Image ResultButton(Transform result, string name, float side, float scale)
+	{
+		Image button = Picture(name, result, "ui_button", Color.clear, new Vector2(side * ResultButtonDistance, ResultButtonHeight) * (1f / scale), Vector2.zero);
+		button.gameObject.layer = result.gameObject.layer;
+		return button;
 	}
 
 	private void OpenSettings()
 	{
-		RectTransform box = OpenPanel("Settings", new Vector2(900f, 400f));
-		Label("Frame rate", box, "Frame rate limit", 34, Color.white, new Vector2(0f, 55f), new Vector2(800f, 50f), TextAnchor.MiddleCenter);
+		RectTransform box = OpenPanel("Settings", new Vector2(900f, 500f));
+		Label("Frame rate", box, "Frame rate limit", 34, Color.white, new Vector2(0f, 105f), new Vector2(800f, 50f), TextAnchor.MiddleCenter);
 
 		int count = GameSettings.FpsCaps.Length;
 		capButtons = new Image[count];
@@ -298,7 +330,7 @@ public class GameUi : MonoBehaviour
 		{
 			int cap = GameSettings.FpsCaps[i];
 			string caption = cap == GameSettings.Unlimited ? "Unlimited" : cap.ToString();
-			capButtons[i] = Picture("Cap " + caption, box, "ui_round", CellColor, new Vector2((i - (count - 1) / 2f) * 165f, -25f), new Vector2(150f, 80f));
+			capButtons[i] = Picture("Cap " + caption, box, "ui_round", CellColor, new Vector2((i - (count - 1) / 2f) * 165f, 25f), new Vector2(150f, 80f));
 			capLabels[i] = Label("Text", capButtons[i].transform, caption, cap == GameSettings.Unlimited ? 25 : 38, Color.white,
 				Vector2.zero, new Vector2(150f, 80f), TextAnchor.MiddleCenter);
 			Click(capButtons[i], () =>
@@ -307,8 +339,26 @@ public class GameUi : MonoBehaviour
 				ShowSelectedCap();
 			});
 		}
-		fpsText = Label("Fps", box, string.Empty, 26, Faded, new Vector2(0f, -120f), new Vector2(800f, 40f), TextAnchor.MiddleCenter);
+		fpsText = Label("Fps", box, string.Empty, 26, Faded, new Vector2(0f, -55f), new Vector2(800f, 40f), TextAnchor.MiddleCenter);
 		ShowSelectedCap();
+
+		// In line with the frame rates above: text at the left edge, switch at the right edge.
+		Label("Vibration", box, "Vibration", 34, Color.white, new Vector2(-205f, -160f), new Vector2(400f, 50f), TextAnchor.MiddleLeft);
+		vibrationButton = Picture("Vibration Switch", box, "ui_round", CellColor, new Vector2(330f, -160f), new Vector2(150f, 80f));
+		vibrationLabel = Label("Text", vibrationButton.transform, string.Empty, 38, Color.white, Vector2.zero, new Vector2(150f, 80f), TextAnchor.MiddleCenter);
+		Click(vibrationButton, () =>
+		{
+			Vibration.Toggle();
+			ShowVibration();
+		});
+		ShowVibration();
+	}
+
+	private void ShowVibration()
+	{
+		vibrationButton.color = Vibration.On ? Accent : CellColor;
+		vibrationLabel.color = Vibration.On ? Color.black : Color.white;
+		vibrationLabel.text = Vibration.On ? "On" : "Off";
 	}
 
 	private void ShowSelectedCap()
@@ -350,17 +400,28 @@ public class GameUi : MonoBehaviour
 	private void OpenAchievements()
 	{
 		RectTransform box = OpenPanel("Achievements  " + Achievements.UnlockedCount + " of " + Achievements.All.Length, new Vector2(1200f, 690f));
+		Statistic(box, -1, "Best distance", Achievements.BestDistance);
+		Statistic(box, 0, "Runs", Achievements.FinishedRuns);
+		Statistic(box, 1, "Fireflies", Achievements.TotalFireflies);
 		for (int i = 0; i < Achievements.All.Length; i++)
 		{
 			Achievements.Entry entry = Achievements.All[i];
-			Vector2 position = new Vector2(i % 2 == 0 ? -292f : 292f, 208f - i / 2 * 82f);
-			Transform row = Picture(entry.Id, box, "ui_round", CellColor, position, new Vector2(572f, 74f)).transform;
+			Vector2 position = new Vector2(i % 2 == 0 ? -292f : 292f, 142f - i / 2 * 72f);
+			Transform row = Picture(entry.Id, box, "ui_round", CellColor, position, new Vector2(572f, 64f)).transform;
 			Picture("Star", row, "ui_star", entry.Unlocked ? Accent : new Color(1f, 1f, 1f, 0.2f), new Vector2(-250f, 0f), new Vector2(48f, 48f));
 			Label("Title", row, entry.Title, 28, entry.Unlocked ? Accent : Color.white, new Vector2(-15f, 15f), new Vector2(400f, 34f), TextAnchor.MiddleLeft);
 			Label("Description", row, entry.Description, 21, Faded, new Vector2(-15f, -17f), new Vector2(400f, 28f), TextAnchor.MiddleLeft);
 			Label("Progress", row, Achievements.Progress(entry) + " of " + entry.Goal, 24, entry.Unlocked ? Accent : Faded,
 				new Vector2(180f, 0f), new Vector2(180f, 40f), TextAnchor.MiddleRight);
 		}
+	}
+
+	// Three of them above the achievements, as wide as the two columns below.
+	private void Statistic(Transform box, int column, string name, int value)
+	{
+		Transform cell = Picture("Statistic " + name, box, "ui_round", CellColor, new Vector2(column * 389f, 221f), new Vector2(378f, 64f)).transform;
+		Label("Name", cell, name, 26, Faded, new Vector2(-45f, 0f), new Vector2(240f, 40f), TextAnchor.MiddleLeft);
+		Label("Value", cell, value.ToString(), 34, Color.white, new Vector2(85f, 0f), new Vector2(160f, 44f), TextAnchor.MiddleRight);
 	}
 
 	private void BuildToast()

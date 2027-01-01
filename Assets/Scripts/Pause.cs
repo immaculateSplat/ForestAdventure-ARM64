@@ -18,6 +18,30 @@ public class Pause : MonoBehaviour
 	{
 	}
 
+	private void OnApplicationPause(bool paused)
+	{
+		if (paused)
+		{
+			PauseRun();
+		}
+	}
+
+	private void OnApplicationFocus(bool focused)
+	{
+		if (!focused && Application.isMobilePlatform)
+		{
+			PauseRun();
+		}
+	}
+
+	private void PauseRun()
+	{
+		if (Play_after_pause != null && !Move_Player.player_stop && !SceneFadeInOut.Fading)
+		{
+			Set_Pause();
+		}
+	}
+
 	public void Set_Pause()
 	{
 		if (!pause)

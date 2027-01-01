@@ -76,6 +76,21 @@ public static class Achievements
 
 	private static int runs;
 
+	public static int BestDistance
+	{
+		get { return distance; }
+	}
+
+	public static int TotalFireflies
+	{
+		get { return fireflies; }
+	}
+
+	public static int FinishedRuns
+	{
+		get { return runs; }
+	}
+
 	public static int UnlockedCount
 	{
 		get
